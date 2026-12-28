@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHIVAGAME Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#101522;color:white;padding:20px}
+.wrap{max-width:950px;margin:auto}
+.card{background:#1b2435;padding:20px;border-radius:14px;margin:15px 0}
+input,button{padding:12px;border:0;border-radius:8px;margin:5px 0;font-size:15px}
+input{width:100%;background:#293449;color:white}
+button{background:#ff8a3d;color:#111;font-weight:bold;cursor:pointer}
+.secondary{background:#34435c;color:white}
+.danger{background:#e44b55;color:white}
+.hidden{display:none}
+.game{background:#293449;padding:12px;border-radius:9px;margin:10px 0}
+small{color:#b8c4d8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🎮 SHIVAGAME Admin</h1>
+
+<section id="login" class="card">
+<h2>Admin Login</h2>
+<input id="password" type="password" placeholder="Enter Admin Password">
+<button onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>📊 Dashboard</h2>
+<p id="count">Loading games...</p>
+<button onclick="loadGames()" class="secondary">Refresh</button>
+<button onclick="openAnalytics()" class="secondary">Website Analytics</button>
+<button onclick="logout()" class="danger">Logout</button>
+</div>
+
+<div class="card">
+<h2>➕ Add / Edit Game</h2>
+<input id="gameName" placeholder="Game Name">
+<input id="gameUrl" placeholder="Game URL (https://...)">
+<input id="gameImage" placeholder="Image URL (optional)">
+<input id="gameDesc" placeholder="Game Description">
+<button onclick="saveGame()">Save Game</button>
+<button class="secondary" onclick="clearForm()">Clear</button>
+<p id="status"></p>
+</div>
+
+<div class="card">
+<h2>🕹️ Manage Games</h2>
+<div id="gamesList"></div>
+</div>
+
+<div class="card">
+<h2>🚀 Publish Changes</h2>
+<button onclick="publish()">Publish to Website</button>
+<p id="publishStatus"></p>
+</div>
+</section>
+</div>
+
+<script>
+const WORKER_URL = "https://shivagame-admin.ramnareshm640.workers.dev/";
+
+let adminPassword = "";
+let games = [];
+let editingIndex = -1;
+
+async function login(){
+ const p=document.getElementById("password").value;
+ if(!p){document.getElementById("loginMsg").textContent="Password enter karo.";return}
+ adminPassword=p;
+ try{
+  const r=await fetch(WORKER_URL+"/games");
+  if(!r.ok) throw new Error("Worker connection failed");
+  const data=await r.json();
+  games=data.games||[];
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  render();
+ }catch(e){
+  adminPassword="";
+  document.getElementById("loginMsg").textContent="Worker connection error: "+e.message;
+ }
+}
+
+function logout(){
+ adminPassword="";
+ games=[];
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("password").value="";
+}
+
+async function loadGames(){
+ try{
+  const r=await fetch(WORKER_URL+"/games");
+  const data=await r.json();
+  if(!r.ok) throw new Error(data.message||"Load failed");
+  games=data.games||[];
+  render();
+ }catch(e){alert(e.message)}
+}
+
+function render(){
+ document.getElementById("count").textContent="Total games: "+games.length;
+ const list=document.getElementById("gamesList");
+ list.innerHTML="";
+ games.forEach((g,i)=>{
+  const div=document.createElement("div");
+  div.className="game";
+  const name=document.createElement("b");
+  name.textContent=g.name;
+  const url=document.createElement("p");
+  url.textContent=g.url;
+  const edit=document.createElement("button");
+  edit.textContent="Edit";
+  edit.onclick=()=>editGame(i);
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.className="danger";
+  del.onclick=()=>deleteGame(i);
+  div.append(name,url,edit,del);
+  list.appendChild(div);
+ });
+}
+
+function saveGame(){
+ const name=document.getElementById("gameName").value.trim();
+ const url=document.getElementById("gameUrl").value.trim();
+ const image=document.getElementById("gameImage").value.trim();
+ const description=document.getElementById("gameDesc").value.trim();
+
+ if(!name||!url.startsWith("https://")){
+  alert("Game name aur HTTPS URL zaroori hai.");
+  return;
+ }
+ if(image&&!image.startsWith("https://")){
+  alert("Image URL HTTPS hona chahiye.");
+  return;
+ }
+
+ const game={name,url,image,description};
+ if(editingIndex>=0) games[editingIndex]=game;
+ else games.push(game);
+
+ clearForm();
+ render();
+ document.getElementById("status").textContent="Game saved. Ab Publish Changes dabao.";
+}
+
+function editGame(i){
+ const g=games[i];
+ editingIndex=i;
+ document.getElementById("gameName").value=g.name||"";
+ document.getElementById("gameUrl").value=g.url||"";
+ document.getElementById("gameImage").value=g.image||"";
+ document.getElementById("gameDesc").value=g.description||"";
+}
+
+function deleteGame(i){
+ if(confirm("Is game ko delete karna hai?")){
+  games.splice(i,1);
+  render();
+ }
+}
+
+function clearForm(){
+ editingIndex=-1;
+ ["gameName","gameUrl","gameImage","gameDesc"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+}
+
+async function publish(){
+ const status=document.getElementById("publishStatus");
+ status.textContent="Publishing...";
+ try{
+  const r=await fetch(WORKER_URL+"/games",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "X-Admin-Password":adminPassword
+   },
+   body:JSON.stringify({games})
+  });
+  const data=await r.json();
+  if(!r.ok) throw new Error(data.message||data.error||"Publish failed");
+  status.textContent="✅ "+data.message;
+ }catch(e){
+  status.textContent="❌ "+e.message;
+ }
+}
+
+function openAnalytics(){
+ window.open("https://dash.cloudflare.com/","_blank");
+}
+</script>
+</body>
+</html>

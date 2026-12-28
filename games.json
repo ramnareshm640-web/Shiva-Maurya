@@ -1,0 +1,184 @@
+{
+  "games": [
+    {
+      "id": "3d-chess-master",
+      "title": "3D CHESS MASTER",
+      "description": "Play Chess against Computer or with your friend.",
+      "image": "assets/img2.jpg",
+      "playUrl": "",
+      "visible": true,
+      "sort": 1
+    },
+    {
+      "id": "tic-tac-toe",
+      "title": "TIC TAC TOE",
+      "description": "Challenge Computer or play with another player.",
+      "image": "assets/img3.jpg",
+      "playUrl": "",
+      "visible": true,
+      "sort": 2
+    },
+    {
+      "id": "car-racing",
+      "title": "CAR RACING",
+      "description": "Race on a 3D circuit, collect boosts and challenge rival cars.",
+      "image": "assets/img4.jpg",
+      "playUrl": "",
+      "visible": true,
+      "sort": 3
+    },
+    {
+      "id": "colour-shift-3d",
+      "title": "COLOUR SHIFT 3D",
+      "description": "Sort glowing 3D liquid tubes across endless puzzle levels.",
+      "image": "assets/img5.jpg",
+      "playUrl": "",
+      "visible": true,
+      "sort": 4
+    },
+    {
+      "id": "car-wash-3d",
+      "title": "CAR WASH 3D",
+      "description": "Wash, foam, scrub, polish and wax 3D vehicles in your garage.",
+      "image": "assets/img6.jpg",
+      "playUrl": "",
+      "visible": true,
+      "sort": 5
+    },
+    {
+      "id": "bubble-shooter",
+      "title": "BUBBLE SHOOTER",
+      "description": "Pop matching bubbles and clear the board!",
+      "image": "assets/img7.jpg",
+      "playUrl": "bubble-shooter.html",
+      "visible": true,
+      "sort": 6
+    },
+    {
+      "id": "fruit-farm",
+      "title": "FRUIT FARM",
+      "description": "Grow and manage your own fruit farm!",
+      "image": "assets/img8.jpg",
+      "playUrl": "index (1).html",
+      "visible": true,
+      "sort": 7
+    },
+    {
+      "id": "jelly-blast",
+      "title": "JELLY BLAST",
+      "description": "Match colorful jellies and blast them away!",
+      "image": "assets/img9.jpg",
+      "playUrl": "jelly-blast.html",
+      "visible": true,
+      "sort": 8
+    },
+    {
+      "id": "recycling-tycoon",
+      "title": "RECYCLING TYCOON",
+      "description": "Build your recycling empire and earn big!",
+      "image": "assets/img10.jpg",
+      "playUrl": "recycling-tycoon.html",
+      "visible": true,
+      "sort": 9
+    },
+    {
+      "id": "slice-master",
+      "title": "SLICE MASTER",
+      "description": "Slice everything cleanly and score high!",
+      "image": "assets/img11.jpg",
+      "playUrl": "slice-master.html",
+      "visible": true,
+      "sort": 10
+    },
+    {
+      "id": "tower-stack",
+      "title": "TOWER STACK",
+      "description": "Stack blocks with precision and build high!",
+      "image": "assets/img12.jpg",
+      "playUrl": "tower-stack.html",
+      "visible": true,
+      "sort": 11
+    },
+    {
+      "id": "tractor-plowing-master-3d",
+      "title": "TRACTOR PLOWING MASTER 3D",
+      "description": "Drive your tractor and plow the fields in 3D!",
+      "image": "assets/img13.jpg",
+      "playUrl": "tractor-plowing-master.html",
+      "visible": true,
+      "sort": 12
+    },
+    {
+      "id": "harvester-3d",
+      "title": "HARVESTER 3D",
+      "description": "Harvest wheat across the farm in 3D!",
+      "image": "assets/img14.jpg",
+      "playUrl": "wheat-harvesting-simulator-3d.html",
+      "visible": true,
+      "sort": 13
+    },
+    {
+      "id": "strike-master-3d",
+      "title": "STRIKE MASTER 3D",
+      "description": "Play realistic 3D bowling, knock down pins and beat your best score!",
+      "image": "",
+      "playUrl": "games/strike-master-3d.html",
+      "visible": true,
+      "sort": 14
+    },
+    {
+      "id": "adventure-ball-3d",
+      "title": "ADVENTURE BALL 3D",
+      "description": "Roll across tricky 3D tracks and reach the finish!",
+      "image": "",
+      "playUrl": "games/adventure-ball-3d.html",
+      "visible": true,
+      "sort": 15
+    },
+    {
+      "id": "carrom-arena-3d",
+      "title": "CARROM ARENA 3D",
+      "description": "Play carrom against the computer or with a friend.",
+      "image": "",
+      "playUrl": "games/carrom-arena.html",
+      "visible": true,
+      "sort": 16
+    },
+    {
+      "id": "knife-point",
+      "title": "KNIFE POINT",
+      "description": "Test your timing and hit the targets in this arcade challenge.",
+      "image": "",
+      "playUrl": "games/knife-point.html",
+      "visible": true,
+      "sort": 17
+    },
+    {
+      "id": "master-pool",
+      "title": "MASTER POOL",
+      "description": "Aim, shoot and enjoy a 3D pool challenge.",
+      "image": "",
+      "playUrl": "games/master-pool.html",
+      "visible": true,
+      "sort": 18
+    },
+    {
+      "id": "slap-arena-3d",
+      "title": "SLAP ARENA 3D",
+      "description": "Enter the arena and challenge your opponent.",
+      "image": "",
+      "playUrl": "games/slap-arena-3d.html",
+      "visible": true,
+      "sort": 19
+    },
+    {
+      "id": "wood-master-3d",
+      "title": "WOOD MASTER 3D",
+      "description": "Collect and build with wood across fun 3D levels.",
+      "image": "",
+      "playUrl": "games/wood-master-3d.html",
+      "visible": true,
+      "sort": 20
+    }
+  ]
+}

@@ -1,22 +1,21 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SHIVAGAME Admin</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#101522;color:white;padding:20px}
+body{margin:0;padding:20px;font-family:Arial;background:#101522;color:white}
 .wrap{max-width:950px;margin:auto}
 .card{background:#1b2435;padding:20px;border-radius:14px;margin:15px 0}
-input,button{padding:12px;border:0;border-radius:8px;margin:5px 0;font-size:15px}
-input{width:100%;background:#293449;color:white}
-button{background:#ff8a3d;color:#111;font-weight:bold;cursor:pointer}
+input{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;background:#293449;color:white}
+button{padding:12px 16px;margin:5px 3px;border:0;border-radius:8px;background:#ff8a3d;color:#111;font-weight:bold;cursor:pointer}
 .secondary{background:#34435c;color:white}
 .danger{background:#e44b55;color:white}
 .hidden{display:none}
-.game{background:#293449;padding:12px;border-radius:9px;margin:10px 0}
+.game{background:#293449;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
 small{color:#b8c4d8}
 </style>
 </head>
@@ -65,102 +64,131 @@ small{color:#b8c4d8}
 </div>
 
 <script>
-const WORKER_URL = "https://shivagame-admin.ramnareshm640.workers.dev/";
+const WORKER_URL = "https://shivagame-admin.ramnareshm640.workers.dev";
 
-let adminPassword = "shivabhai";
+let adminPassword = "";
 let games = [];
 let editingIndex = -1;
 
 async function login(){
- const p=document.getElementById("password").value;
- if(!p){document.getElementById("loginMsg").textContent="Password enter karo.";return}
- adminPassword=p;
+ const p = document.getElementById("password").value;
+ const msg = document.getElementById("loginMsg");
+
+ if(!p){
+  msg.textContent = "Password enter karo.";
+  return;
+ }
+
+ msg.textContent = "Checking password...";
+
  try{
-  const r=await fetch(WORKER_URL+"/games");
-  if(!r.ok) throw new Error("Worker connection failed");
-  const data=await r.json();
-  games=data.games||[];
+  const r = await fetch(WORKER_URL + "/login", {
+   method: "POST",
+   headers: {"Content-Type":"application/json"},
+   body: JSON.stringify({password:p})
+  });
+
+  const data = await r.json();
+
+  if(!r.ok || !data.ok){
+   throw new Error(data.error || "Login failed");
+  }
+
+  adminPassword = p;
+  await loadGames();
+
   document.getElementById("login").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
-  render();
+  msg.textContent = "";
+
  }catch(e){
-  adminPassword="";
-  document.getElementById("loginMsg").textContent="Worker connection error: "+e.message;
+  adminPassword = "";
+  msg.textContent = "❌ " + e.message;
  }
 }
 
 function logout(){
- adminPassword="";
- games=[];
+ adminPassword = "";
+ games = [];
  document.getElementById("dashboard").classList.add("hidden");
  document.getElementById("login").classList.remove("hidden");
- document.getElementById("password").value="";
+ document.getElementById("password").value = "";
+ document.getElementById("loginMsg").textContent = "";
 }
 
 async function loadGames(){
- try{
-  const r=await fetch(WORKER_URL+"/games");
-  const data=await r.json();
-  if(!r.ok) throw new Error(data.message||"Load failed");
-  games=data.games||[];
-  render();
- }catch(e){alert(e.message)}
+ const r = await fetch(WORKER_URL + "/games");
+ const data = await r.json();
+
+ if(!r.ok) throw new Error(data.message || data.error || "Load failed");
+
+ games = data.games || [];
+ render();
 }
 
 function render(){
- document.getElementById("count").textContent="Total games: "+games.length;
- const list=document.getElementById("gamesList");
- list.innerHTML="";
+ document.getElementById("count").textContent = "Total games: " + games.length;
+ const list = document.getElementById("gamesList");
+ list.innerHTML = "";
+
  games.forEach((g,i)=>{
-  const div=document.createElement("div");
-  div.className="game";
-  const name=document.createElement("b");
-  name.textContent=g.name;
-  const url=document.createElement("p");
-  url.textContent=g.url;
-  const edit=document.createElement("button");
-  edit.textContent="Edit";
-  edit.onclick=()=>editGame(i);
-  const del=document.createElement("button");
-  del.textContent="Delete";
-  del.className="danger";
-  del.onclick=()=>deleteGame(i);
+  const div = document.createElement("div");
+  div.className = "game";
+
+  const name = document.createElement("b");
+  name.textContent = g.name;
+
+  const url = document.createElement("p");
+  url.textContent = g.url;
+
+  const edit = document.createElement("button");
+  edit.textContent = "Edit";
+  edit.onclick = ()=>editGame(i);
+
+  const del = document.createElement("button");
+  del.textContent = "Delete";
+  del.className = "danger";
+  del.onclick = ()=>deleteGame(i);
+
   div.append(name,url,edit,del);
   list.appendChild(div);
  });
 }
 
 function saveGame(){
- const name=document.getElementById("gameName").value.trim();
- const url=document.getElementById("gameUrl").value.trim();
- const image=document.getElementById("gameImage").value.trim();
- const description=document.getElementById("gameDesc").value.trim();
+ const name = document.getElementById("gameName").value.trim();
+ const url = document.getElementById("gameUrl").value.trim();
+ const image = document.getElementById("gameImage").value.trim();
+ const description = document.getElementById("gameDesc").value.trim();
 
- if(!name||!url.startsWith("https://")){
+ if(!name || !url.startsWith("https://")){
   alert("Game name aur HTTPS URL zaroori hai.");
   return;
  }
- if(image&&!image.startsWith("https://")){
+
+ if(image && !image.startsWith("https://")){
   alert("Image URL HTTPS hona chahiye.");
   return;
  }
 
- const game={name,url,image,description};
- if(editingIndex>=0) games[editingIndex]=game;
+ const game = {name,url,image,description};
+
+ if(editingIndex >= 0) games[editingIndex] = game;
  else games.push(game);
 
  clearForm();
  render();
- document.getElementById("status").textContent="Game saved. Ab Publish Changes dabao.";
+ document.getElementById("status").textContent = "Game saved locally. Publish baad mein karna.";
 }
 
 function editGame(i){
- const g=games[i];
- editingIndex=i;
- document.getElementById("gameName").value=g.name||"";
- document.getElementById("gameUrl").value=g.url||"";
- document.getElementById("gameImage").value=g.image||"";
- document.getElementById("gameDesc").value=g.description||"";
+ const g = games[i];
+ editingIndex = i;
+
+ document.getElementById("gameName").value = g.name || "";
+ document.getElementById("gameUrl").value = g.url || "";
+ document.getElementById("gameImage").value = g.image || "";
+ document.getElementById("gameDesc").value = g.description || "";
 }
 
 function deleteGame(i){
@@ -171,17 +199,21 @@ function deleteGame(i){
 }
 
 function clearForm(){
- editingIndex=-1;
+ editingIndex = -1;
  ["gameName","gameUrl","gameImage","gameDesc"].forEach(id=>{
-  document.getElementById(id).value="";
+  document.getElementById(id).value = "";
  });
 }
 
 async function publish(){
- const status=document.getElementById("publishStatus");
- status.textContent="Publishing...";
+ const status = document.getElementById("publishStatus");
+
+ if(!confirm("Kya tum games.json update karna chahte ho?")) return;
+
+ status.textContent = "Publishing...";
+
  try{
-  const r=await fetch(WORKER_URL+"/games",{
+  const r = await fetch(WORKER_URL + "/games",{
    method:"POST",
    headers:{
     "Content-Type":"application/json",
@@ -189,11 +221,14 @@ async function publish(){
    },
    body:JSON.stringify({games})
   });
-  const data=await r.json();
-  if(!r.ok) throw new Error(data.message||data.error||"Publish failed");
-  status.textContent="✅ "+data.message;
+
+  const data = await r.json();
+  if(!r.ok) throw new Error(data.message || data.error || "Publish failed");
+
+  status.textContent = "✅ " + data.message;
+
  }catch(e){
-  status.textContent="❌ "+e.message;
+  status.textContent = "❌ " + e.message;
  }
 }
 

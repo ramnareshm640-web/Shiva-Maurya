@@ -309,5 +309,156 @@ if (IMAGE_ASSETS[key]) img.src = IMAGE_ASSETS[key];
   }, true);
 })();
 </script>
+<script id="shivagame-admin-games">
+(() => {
+  const API_URL =
+    "https://shivagame-admin.ramnareshm640.workers.dev/api/games";
 
+  function safeUrl(value) {
+    if (!value || typeof value !== "string") return "";
+    try {
+      const url = new URL(value.trim(), location.href);
+      if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+      return url.href;
+    } catch {
+      return "";
+    }
+  }
+
+  function normalize(text) {
+    return String(text || "").trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function makeCard(game) {
+    const card = document.createElement("div");
+    card.className = "game-card searchable-game";
+    card.dataset.name =
+      `${game.title} ${game.description || ""} ${game.category || ""}`;
+
+    const artwork = document.createElement("div");
+    artwork.className = "game-icon";
+
+    const imageUrl = safeUrl(game.image);
+    if (imageUrl) {
+      const img = document.createElement("img");
+      img.src = imageUrl;
+      img.alt = game.title + " game artwork";
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.remove();
+        artwork.textContent = "🎮";
+        artwork.style.fontSize = "65px";
+      };
+      artwork.appendChild(img);
+    } else {
+      artwork.textContent = "🎮";
+      artwork.style.fontSize = "65px";
+    }
+
+    const heading = document.createElement("h2");
+    heading.textContent = game.title;
+
+    const description = document.createElement("p");
+    description.textContent = game.description || "Play this game on SHIVAGAME.";
+
+    const button = document.createElement("button");
+    button.className = "main-btn";
+    button.textContent = "PLAY GAME";
+
+    button.addEventListener("click", () => {
+      const gameUrl = safeUrl(game.url);
+
+      if (!gameUrl) {
+        alert("इस गेम का URL सही नहीं है। Admin Panel में URL जाँचें।");
+        return;
+      }
+
+      const page = document.getElementById("adminDynamicGamePage");
+      const frame = document.getElementById("adminDynamicGameFrame");
+
+      frame.src = gameUrl;
+      showPage("adminDynamicGamePage");
+    });
+
+    card.append(artwork, heading, description, button);
+    return card;
+  }
+
+  async function loadAdminGames() {
+    const home = document.querySelector("#home .game-grid");
+    const search = document.getElementById("searchResultsGrid");
+
+    if (!home || !search) return;
+
+    try {
+      const result = await fetch(API_URL, { cache: "no-store" });
+
+      if (!result.ok) throw new Error("API error " + result.status);
+
+      const games = await result.json();
+      if (!Array.isArray(games)) throw new Error("Invalid games data");
+
+      // पुराने HTML वाले गेम दोबारा नहीं जोड़ेंगे।
+      const existingTitles = new Set(
+        [...home.querySelectorAll(".game-card h2")]
+          .map(item => normalize(item.textContent))
+      );
+
+      games.forEach(game => {
+        if (!game || !game.title || !game.url) return;
+
+        const title = normalize(game.title);
+        if (!title || existingTitles.has(title)) return;
+
+        const homeCard = makeCard(game);
+        const searchCard = makeCard(game);
+
+        home.appendChild(homeCard);
+        search.appendChild(searchCard);
+
+        existingTitles.add(title);
+      });
+
+      // Search और Home filters को नए कार्ड दिखाने के लिए अपडेट करें।
+      if (typeof filterGames === "function") filterGames();
+      if (typeof filterHomeGames === "function") filterHomeGames();
+
+      console.log("SHIVAGAME: Admin games loaded", games.length);
+
+    } catch (error) {
+      console.error("Admin games load failed:", error);
+    }
+  }
+
+  function createGamePage() {
+    if (document.getElementById("adminDynamicGamePage")) return;
+
+    const page = document.createElement("section");
+    page.className = "page external-file-game";
+    page.id = "adminDynamicGamePage";
+
+    const frame = document.createElement("iframe");
+    frame.id = "adminDynamicGameFrame";
+    frame.title = "Admin Added Game";
+    frame.allow = "autoplay; fullscreen";
+    frame.allowFullscreen = true;
+
+    const back = document.createElement("button");
+    back.className = "action-btn apex-home-btn";
+    back.textContent = "← BACK";
+    back.addEventListener("click", () => {
+      frame.src = "about:blank";
+      showPage("home");
+    });
+
+    page.append(frame, back);
+    document.body.appendChild(page);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    createGamePage();
+    loadAdminGames();
+  });
+})();
+</script>
 </body></html>

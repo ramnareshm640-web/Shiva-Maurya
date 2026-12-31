@@ -1,162 +1,242 @@
 [
   {
+    "id": 1,
     "title": "3D CHESS MASTER",
     "description": "Play Chess against Computer or with your friend.",
     "url": "https://shiva-maurya.pages.dev/",
     "image": "https://shiva-maurya.pages.dev/assets/img2.jpg",
     "category": "Board",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:32"
   },
   {
+    "id": 2,
     "title": "TIC TAC TOE",
     "description": "Challenge Computer or play with another player.",
     "url": "https://shiva-maurya.pages.dev/",
     "image": "https://shiva-maurya.pages.dev/assets/img3.jpg",
     "category": "Puzzle",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:32"
   },
   {
+    "id": 3,
     "title": "CAR RACING",
     "description": "Race on a 3D circuit, collect boosts and challenge rival cars.",
     "url": "https://shiva-maurya.pages.dev/",
     "image": "https://shiva-maurya.pages.dev/assets/img4.jpg",
     "category": "Racing",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:33"
   },
   {
+    "id": 4,
     "title": "COLOUR SHIFT 3D",
     "description": "Sort glowing 3D liquid tubes across endless puzzle levels.",
     "url": "https://shiva-maurya.pages.dev/",
     "image": "https://shiva-maurya.pages.dev/assets/img5.jpg",
     "category": "Puzzle",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:33"
   },
   {
+    "id": 5,
     "title": "CAR WASH 3D",
     "description": "Wash, foam, scrub, polish and wax 3D vehicles in your garage.",
     "url": "https://shiva-maurya.pages.dev/",
     "image": "https://shiva-maurya.pages.dev/assets/img6.jpg",
     "category": "Simulation",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:34"
   },
   {
+    "id": 6,
     "title": "BUBBLE SHOOTER",
     "description": "Pop matching bubbles and clear the board!",
     "url": "https://shiva-maurya.pages.dev/bubble-shooter.html",
     "image": "https://shiva-maurya.pages.dev/assets/img7.jpg",
     "category": "Puzzle",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:34"
   },
   {
+    "id": 7,
     "title": "FRUIT FARM",
     "description": "Grow and manage your own fruit farm!",
     "url": "https://shiva-maurya.pages.dev/index%20(1).html",
     "image": "https://shiva-maurya.pages.dev/assets/img8.jpg",
     "category": "Simulation",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:35"
   },
   {
+    "id": 8,
     "title": "JELLY BLAST",
     "description": "Match colorful jellies and blast them away!",
     "url": "https://shiva-maurya.pages.dev/jelly-blast.html",
     "image": "https://shiva-maurya.pages.dev/assets/img9.jpg",
     "category": "Puzzle",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:35"
   },
   {
+    "id": 9,
     "title": "RECYCLING TYCOON",
     "description": "Build your recycling empire and earn big!",
     "url": "https://shiva-maurya.pages.dev/recycling-tycoon.html",
     "image": "https://shiva-maurya.pages.dev/assets/img10.jpg",
     "category": "Simulation",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:36"
   },
   {
+    "id": 10,
     "title": "SLICE MASTER",
     "description": "Slice everything cleanly and score high!",
     "url": "https://shiva-maurya.pages.dev/slice-master.html",
     "image": "https://shiva-maurya.pages.dev/assets/img11.jpg",
     "category": "Arcade",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:36"
   },
   {
+    "id": 11,
     "title": "TOWER STACK",
     "description": "Stack blocks with precision and build high!",
     "url": "https://shiva-maurya.pages.dev/tower-stack.html",
     "image": "https://shiva-maurya.pages.dev/assets/img12.jpg",
     "category": "Arcade",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:37"
   },
   {
+    "id": 12,
     "title": "TRACTOR PLOWING MASTER 3D",
     "description": "Drive your tractor and plow the fields in 3D!",
     "url": "https://shiva-maurya.pages.dev/tractor-plowing-master.html",
     "image": "https://shiva-maurya.pages.dev/assets/img13.jpg",
     "category": "Simulation",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:37"
   },
   {
+    "id": 13,
     "title": "HARVESTER 3D",
     "description": "Harvest wheat across the farm in 3D!",
     "url": "https://shiva-maurya.pages.dev/wheat-harvesting-simulator-3d.html",
     "image": "https://shiva-maurya.pages.dev/assets/img14.jpg",
     "category": "Simulation",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:38"
   },
   {
+    "id": 14,
     "title": "STRIKE MASTER 3D",
     "description": "Play realistic 3D bowling, knock down pins and beat your best score!",
     "url": "https://shiva-maurya.pages.dev/games/strike-master-3d.html",
     "image": "https://shiva-maurya.pages.dev/images/strike-master-3d.jpg",
     "category": "Sports",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:38"
   },
   {
+    "id": 15,
     "title": "ADVENTURE BALL 3D",
     "description": "Roll across tricky 3D tracks and reach the finish!",
     "url": "https://shiva-maurya.pages.dev/games/adventure-ball-3d.html",
     "image": "https://shiva-maurya.pages.dev/images/adventure-ball-3d.jpg",
     "category": "Arcade",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:38"
   },
   {
+    "id": 16,
     "title": "CARROM ARENA 3D",
     "description": "Play carrom against the computer or with a friend.",
     "url": "https://shiva-maurya.pages.dev/games/carrom-arena.html",
     "image": "https://shiva-maurya.pages.dev/images/carrom-arena-3d.jpg",
     "category": "Board",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:39"
   },
   {
+    "id": 17,
     "title": "KNIFE POINT",
     "description": "Test your timing and hit the targets in this arcade challenge.",
     "url": "https://shiva-maurya.pages.dev/games/knife-point.html",
     "image": "https://shiva-maurya.pages.dev/images/knife-point.jpg",
     "category": "Arcade",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:40"
   },
   {
+    "id": 18,
     "title": "MASTER POOL",
     "description": "Aim, shoot and enjoy a 3D pool challenge.",
     "url": "https://shiva-maurya.pages.dev/games/master-pool.html",
     "image": "https://shiva-maurya.pages.dev/images/master-pool.jpg",
     "category": "Sports",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:40"
   },
   {
+    "id": 19,
     "title": "SLAP ARENA 3D",
     "description": "Enter the arena and challenge your opponent.",
     "url": "https://shiva-maurya.pages.dev/games/slap-arena-3d.html",
     "image": "https://shiva-maurya.pages.dev/images/slap-arena-3d.jpg",
     "category": "Action",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-29 15:59:41"
   },
   {
+    "id": 23,
+    "title": "RPS-3D",
+    "description": "Play Rock Paper Scissors, challenge friends and win! ✊✋✌️",
+    "url": "https://ramnareshm640-web.github.io/Shiva-Maurya/rps3d/",
+    "image": "https://ramnareshm640-web.github.io/Shiva-Maurya/rps3d/rps3d-bg.png",
+    "category": "Arcade",
+    "published": 0,
+    "created_at": "2026-12-31 01:04:20"
+  },
+  {
+    "id": 24,
+    "title": "RPS-3D (Copy)",
+    "description": "Play Rock Paper Scissors, challenge friends and win! ✊✋✌️",
+    "url": "https://ramnareshm640-web.github.io/Shiva-Maurya/rps3d/",
+    "image": "https://ramnareshm640-web.github.io/Shiva-Maurya/RPS3D/rps-3D.png",
+    "category": "Arcade",
+    "published": 0,
+    "created_at": "2026-12-31 01:14:37"
+  },
+  {
+    "id": 25,
+    "title": "RPS-3D (Copy)",
+    "description": "Play Rock Paper Scissors, challenge friends and win! ✊✋✌️",
+    "url": "https://ramnareshm640-web.github.io/Shiva-Maurya/rps3d/",
+    "image": "https://ramnareshm640-web.github.io/Shiva-Maurya/RPS3D/rps-3D.png",
+    "category": "Arcade",
+    "published": 0,
+    "created_at": "2026-12-31 01:14:43"
+  },
+  {
+    "id": 26,
     "title": "WOOD MASTER 3D",
     "description": "Collect and build with wood across fun 3D levels.",
     "url": "https://shiva-maurya.pages.dev/games/wood-master-3d.html",
     "image": "https://shiva-maurya.pages.dev/images/wood-master-3d.jpg",
     "category": "Arcade",
-    "published": true
+    "published": 1,
+    "created_at": "2026-12-31 03:15:48"
+  },
+  {
+    "id": 27,
+    "title": "RPS-3D",
+    "description": "Play Rock Paper Scissors, challenge friends or computer and win! ✊✋✌️",
+    "url": "https://ramnareshm640-web.github.io/Shiva-Maurya/rps3d/index.html",
+    "image": "https://ramnareshm640-web.github.io/Shiva-Maurya/rps3d/rps3d-bg.png",
+    "category": "Action",
+    "published": 1,
+    "created_at": "2026-12-31 03:22:51"
   }
 ]

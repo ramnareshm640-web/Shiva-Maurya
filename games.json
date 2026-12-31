@@ -208,5 +208,15 @@
     "category": "Arcade",
     "published": 1,
     "created_at": "2026-12-31 10:11:03"
+  },
+  {
+    "id": 32,
+    "title": "Danger stone",
+    "description": "Avoid the dangerous stones, collect points, and test your skills! Stay focused as possible. How far can you go? 🔥",
+    "url": "https://ramnareshm640-web.github.io/Shiva-Maurya/games/danger-stones.html",
+    "image": "https://ramnareshm640-web.github.io/Shiva-Maurya/images/danger%20stone.webp",
+    "category": "Action",
+    "published": 1,
+    "created_at": "2026-12-31 15:08:39"
   }
 ]

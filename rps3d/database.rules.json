@@ -1,0 +1,15 @@
+{"rules":{
+ "rooms":{"$c":{".read":"auth!=null",
+  "p1":{".write":"auth!=null && !data.exists() && newData.child('uid').val()===auth.uid"},
+  "p2":{".write":"auth!=null && !data.exists() && newData.child('uid').val()===auth.uid && root.child('rooms/'+$c+'/p1').exists() && root.child('rooms/'+$c+'/p1/uid').val()!==auth.uid"},
+  "best":{".write":"auth!=null && !data.exists()",".validate":"newData.val()===3||newData.val()===5||newData.val()===10"},
+  "rematch":{"$g":{"$u":{".write":"auth.uid===$u && (root.child('rooms/'+$c+'/p1/uid').val()===$u || root.child('rooms/'+$c+'/p2/uid').val()===$u)"}}}
+ }},
+ "moves":{"$c":{"$g":{"$r":{"$u":{
+  ".read":"auth!=null && (root.child('rooms/'+$c+'/p1/uid').val()===auth.uid || root.child('rooms/'+$c+'/p2/uid').val()===auth.uid) && (auth.uid===$u || root.child('moves/'+$c+'/'+$g+'/'+$r+'/'+auth.uid).exists())",
+  ".write":"auth.uid===$u && !data.exists() && (root.child('rooms/'+$c+'/p1/uid').val()===$u || root.child('rooms/'+$c+'/p2/uid').val()===$u)",
+  ".validate":"newData.val()===0||newData.val()===1||newData.val()===2"
+ }}}}},
+ "presence":{"$c":{".read":"auth!=null","$u":{".write":"auth.uid===$u"}}},
+ "queue":{"$b":{".read":"auth!=null",".write":"auth!=null"}}
+}}

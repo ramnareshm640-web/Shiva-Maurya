@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shiva-maurya.pages.dev/sitemap.xml
+Sitemap: https://ramnareshm640-web.github.io/sitemap.xml
